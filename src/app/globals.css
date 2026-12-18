@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --color-espresso: #251a16;
+  --color-espresso-elevated: #31231e;
+  --color-ivory: #f5f0e7;
+  --color-linen: #efe8dc;
+  --color-sand: #dccbb5;
+  --color-terracotta: #a84f32;
+  --color-terracotta-deep: #8b3e25;
+  --color-olive: #72745a;
+  --color-charcoal: #242321;
+  --color-muted: #5c534b;
+}
+
+@theme inline {
+  --color-espresso: var(--color-espresso);
+  --color-espresso-elevated: var(--color-espresso-elevated);
+  --color-ivory: var(--color-ivory);
+  --color-linen: var(--color-linen);
+  --color-sand: var(--color-sand);
+  --color-terracotta: var(--color-terracotta);
+  --color-terracotta-deep: var(--color-terracotta-deep);
+  --color-olive: var(--color-olive);
+  --color-charcoal: var(--color-charcoal);
+  --color-muted: var(--color-muted);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-ivory);
+  color: var(--color-espresso);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-terracotta);
+  color: var(--color-ivory);
+}
+
+/* Subtle architectural grain overlay for large editorial backgrounds */
+.editorial-paper {
+  background-image: radial-gradient(
+    rgba(37, 26, 22, 0.035) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Accessible focus ring across light and dark surfaces */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 3px;
+}
